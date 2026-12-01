@@ -48,12 +48,22 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
+
+        if kk_rct.colliderect(bb_rct):
+            print("ゲームオーバー")
+            return # ゲームオーバー
         screen.blit(bg_img, [0, 0]) 
-        screen.blit(bb_img, bb_rct)
 
         key_lst = pg.key.get_pressed()
-        
         sum_mv = [0, 0]
+        # if key_lst[pg.K_UP]:
+        #     sum_mv[1] -= 5
+        # if key_lst[pg.K_DOWN]:
+        #     sum_mv[1] += 5
+        # if key_lst[pg.K_LEFT]:
+        #     sum_mv[0] -= 5
+        # if key_lst[pg.K_RIGHT]:
+        #     sum_mv[0] += 5
         for key, move in DELTA.items():
             if key_lst[key]:
                 sum_mv[0] += move[0] #縦移動
@@ -69,7 +79,8 @@ def main():
             vx *= -1 # vxの符号を反転
         if not tate: # 縦方向のはみだし判定
             vy *= -1 # vyの符号を反転
-        
+
+        screen.blit(bb_img, bb_rct) # 爆弾の描画
         pg.display.update()
         tmr += 1
         clock.tick(50)
