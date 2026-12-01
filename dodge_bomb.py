@@ -14,6 +14,18 @@ DELTA = {
 #j辞書作成
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
+def check_bound(rct: pg.Rect):
+    """
+    引数：こうかとんRect or 爆弾Rect (not Surfase)
+    戻り値：タプル(横方向判定結果, 縦方向判定結果)
+    画面内ならTrue,画面外ならFalse
+    """
+    yoko, tate = True, True
+    if rct.left < 0 or WIDTH < rct.right: # 横方向のはみだし判定
+        yoko = False
+    if rct.top < 0 or HEIGHT < rct.bottom: # 横方向のはみだし判定
+        tate = False
+    return yoko, tate
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -46,17 +58,18 @@ def main():
             if key_lst[key]:
                 sum_mv[0] += move[0] #縦移動
                 sum_mv[1] += move[1] #横移動
-        # if key_lst[pg.K_UP]:
-        #     sum_mv[1] -= 5
-        # if key_lst[pg.K_DOWN]:
-        #     sum_mv[1] += 5
-        # if key_lst[pg.K_LEFT]:
-        #     sum_mv[0] -= 5
-        # if key_lst[pg.K_RIGHT]:
-        #     sum_mv[0] += 5
         kk_rct.move_ip(sum_mv)
-        bb_rct.move_ip(vx, vy)
+        if check_bound(kk_rct) != (True, True): # 画面端についたかの確認
+            kk_rct.move_ip(-sum_mv[0], -sum_mv[1]) # 更新前の位置に戻す
+
         screen.blit(kk_img, kk_rct)
+        bb_rct.move_ip(vx, vy) # 爆弾移動
+        yoko, tate = check_bound(bb_rct)
+        if not yoko: # 横方向のはみだし判定
+            vx *= -1 # vxの符号を反転
+        if not tate: # 縦方向のはみだし判定
+            vy *= -1 # vyの符号を反転
+        
         pg.display.update()
         tmr += 1
         clock.tick(50)
