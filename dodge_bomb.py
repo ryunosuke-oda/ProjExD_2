@@ -11,9 +11,9 @@ DELTA = {
     pg.K_DOWN:(0, +5), 
     pg.K_LEFT:(-5, 0), 
     pg.K_RIGHT:(+5, 0)
-    }
-#j辞書作成
+    }#辞書作成
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 
 def check_bound(rct: pg.Rect):
     """
@@ -27,6 +27,7 @@ def check_bound(rct: pg.Rect):
     if rct.top < 0 or HEIGHT < rct.bottom:  # 横方向のはみだし判定
         tate = False
     return yoko, tate
+
 
 def gameover(screen: pg.Surface) -> None:
     """
@@ -55,6 +56,7 @@ def gameover(screen: pg.Surface) -> None:
     pg.display.update()
     time.sleep(5)
 
+
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     """
     引数：なし
@@ -68,6 +70,7 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
         bb_imgs.append(bb_img)
     bb_accs = [a for a in range(1, 11)]  #10段階
     return bb_imgs, bb_accs
+
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
